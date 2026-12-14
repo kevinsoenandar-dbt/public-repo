@@ -1,0 +1,14 @@
+name: 'dbt_state_testing'
+version: '1.0.0'
+profile: 'dbt_sao'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  dbt_state_testing:
+    +materialized: table
+    +state:
+      compare_selected_columns: true
+      lag_tolerance: 0
