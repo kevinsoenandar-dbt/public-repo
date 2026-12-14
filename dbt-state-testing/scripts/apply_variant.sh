@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: scripts/apply_variant.sh <tc1|tc2> <baseline|read|unread>
+# Usage: scripts/apply_variant.sh <tc1|tc2|tc3> <baseline|read|unread>
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tc="$1"; variant="$2"

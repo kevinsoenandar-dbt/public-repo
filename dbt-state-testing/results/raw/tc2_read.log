@@ -1,0 +1,7 @@
+ Succeeded model dbt_ksoenandar.tc2_base (table) [1 of 5 in 5.43s, 3 rows]
+ Succeeded model dbt_ksoenandar.tc2_s3b_cte_star (table) [2 of 5 in 2.85s, 3 rows]
+ Succeeded model dbt_ksoenandar.tc2_s3a_cte_named (table) [5 of 5 in 2.87s, 3 rows]
+ Succeeded model dbt_ksoenandar.tc2_s2_star (table) [4 of 5 in 3.50s, 3 rows]
+ Succeeded model dbt_ksoenandar.tc2_s1_named (table) [3 of 5 in 4.19s, 3 rows]
+==================== Execution Summary =====================
+Summary: 5 total | 5 success

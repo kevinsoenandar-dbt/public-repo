@@ -1,0 +1,6 @@
+ Succeeded model dbt_ksoenandar.tc3_base (table) [1 of 4 in 4.69s, 3 rows]
+    Reused model dbt_ksoenandar.tc3_s5_where (table - No new changes on any upstreams) [4 of 4]
+ Succeeded model dbt_ksoenandar.tc3_s6_window (table) [2 of 4 in 2.45s, 3 rows]
+ Succeeded model dbt_ksoenandar.tc3_s4_join (table) [3 of 4 in 2.51s]
+==================== Execution Summary =====================
+Summary: 4 total | 3 success | 1 reused

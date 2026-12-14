@@ -1,0 +1,96 @@
+Run configuration:
+  - started at: 2026-12-14T05:07:29.655497+00:00
+  - profile: dbt_sao
+  - target: dev
+  - defer to target: prod
+  - freshness tolerance: 2700 seconds
+  - tolerate nondeterminism: true
+  - clone incremental in dev: IF_TABLE_MISSING
+  - metadata cache TTL: 0 seconds
+  - select: fqn:tc2_*
+READY_TO_EXECUTE model.dbt_state_testing.tc2_base - model was executed because either its query didn't match or its upstream data is out of date
+  - table analysis ("ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE")
+    - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+  - query analysis
+    - the model query has changed [FAIL, NODE_QUERY_CHANGED]
+    - upstream model queries have not changed [SUCCESS]
+    - 1 of 4 of the model's output columns changed [FAIL]
+      - STATUS
+  - data freshness analysis
+    - upstream dependencies
+      - "ANALYTICS"."STATE_TESTING_RAW"."ORDERS" [FRESH]
+        - no updates since "ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE" last executed
+        - last updated: 3 minutes ago, 2026-12-14 05:04:21 UTC
+    - upstream data is up to date [SUCCESS]
+SKIP_EXECUTION model.dbt_state_testing.tc2_s1_named - model was a no-op because the upstream changes don't affect the columns it reads
+  - table analysis ("ANALYTICS"."DBT_KSOENANDAR"."TC2_S1_NAMED")
+    - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+  - query analysis
+    - the model query has not changed [SUCCESS, NODE_QUERY_UNCHANGED]
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE"
+        - query or upstream query changed [UPSTREAM_QUERY_CHANGED]
+        - the columns the model reads from this dependency are unchanged [SUCCESS]
+    - upstream model queries changed, but not in the columns the model reads [SUCCESS]
+    - the model's output columns have not changed [SUCCESS]
+  - data freshness analysis
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE" [OUTDATED]
+        - updated 3 minutes after "ANALYTICS"."DBT_KSOENANDAR"."TC2_S1_NAMED" last executed
+        - last updated: a second ago, 2026-12-14 05:07:38 UTC
+    - upstream tables were rebuilt, but the data they were built from is unchanged [SUCCESS]
+READY_TO_EXECUTE model.dbt_state_testing.tc2_s2_star - model was executed because an upstream query or column type change affects the columns it reads
+  - table analysis ("ANALYTICS"."DBT_KSOENANDAR"."TC2_S2_STAR")
+    - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+  - query analysis
+    - the model query has not changed [SUCCESS, NODE_QUERY_UNCHANGED]
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE"
+        - query or upstream query changed [UPSTREAM_QUERY_CHANGED]
+        - the columns the model reads from this dependency changed [FAIL]
+    - an upstream model query changed in the columns the model reads [FAIL]
+    - 1 of 4 of the model's output columns changed [FAIL]
+      - STATUS
+  - data freshness analysis
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE" [OUTDATED]
+        - updated 3 minutes after "ANALYTICS"."DBT_KSOENANDAR"."TC2_S2_STAR" last executed
+        - last updated: a second ago, 2026-12-14 05:07:38 UTC
+    - upstream tables were rebuilt, but the data they were built from is unchanged [SUCCESS]
+SKIP_EXECUTION model.dbt_state_testing.tc2_s3a_cte_named - model was a no-op because the upstream changes don't affect the columns it reads
+  - table analysis ("ANALYTICS"."DBT_KSOENANDAR"."TC2_S3A_CTE_NAMED")
+    - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+  - query analysis
+    - the model query has not changed [SUCCESS, NODE_QUERY_UNCHANGED]
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE"
+        - query or upstream query changed [UPSTREAM_QUERY_CHANGED]
+        - the columns the model reads from this dependency are unchanged [SUCCESS]
+    - upstream model queries changed, but not in the columns the model reads [SUCCESS]
+    - the model's output columns have not changed [SUCCESS]
+  - data freshness analysis
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE" [OUTDATED]
+        - updated 3 minutes after "ANALYTICS"."DBT_KSOENANDAR"."TC2_S3A_CTE_NAMED" last executed
+        - last updated: a second ago, 2026-12-14 05:07:38 UTC
+    - upstream tables were rebuilt, but the data they were built from is unchanged [SUCCESS]
+SKIP_EXECUTION model.dbt_state_testing.tc2_s3b_cte_star - model was a no-op because the upstream changes don't affect the columns it reads
+  - table analysis ("ANALYTICS"."DBT_KSOENANDAR"."TC2_S3B_CTE_STAR")
+    - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+  - query analysis
+    - the model query has not changed [SUCCESS, NODE_QUERY_UNCHANGED]
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE"
+        - query or upstream query changed [UPSTREAM_QUERY_CHANGED]
+        - the columns the model reads from this dependency are unchanged [SUCCESS]
+    - upstream model queries changed, but not in the columns the model reads [SUCCESS]
+    - the model's output columns have not changed [SUCCESS]
+  - data freshness analysis
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC2_BASE" [OUTDATED]
+        - updated 3 minutes after "ANALYTICS"."DBT_KSOENANDAR"."TC2_S3B_CTE_STAR" last executed
+        - last updated: 2 seconds ago, 2026-12-14 05:07:38 UTC
+    - upstream tables were rebuilt, but the data they were built from is unchanged [SUCCESS]
+
+==================== Execution Summary =====================
+Finished 'state' successfully [3.4s]

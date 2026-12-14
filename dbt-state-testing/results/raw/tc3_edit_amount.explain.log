@@ -1,0 +1,84 @@
+Run configuration:
+  - started at: 2026-12-14T05:21:32.138500+00:00
+  - profile: dbt_sao
+  - target: dev
+  - defer to target: prod
+  - freshness tolerance: 2700 seconds
+  - tolerate nondeterminism: true
+  - clone incremental in dev: IF_TABLE_MISSING
+  - metadata cache TTL: 0 seconds
+  - select: fqn:tc3_*
+READY_TO_EXECUTE model.dbt_state_testing.tc3_base - model was executed because either its query didn't match or its upstream data is out of date
+  - table analysis ("ANALYTICS"."DBT_KSOENANDAR"."TC3_BASE")
+    - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+  - query analysis
+    - the model query has changed [FAIL, NODE_QUERY_CHANGED]
+    - upstream model queries have not changed [SUCCESS]
+    - 1 of 4 of the model's output columns changed [FAIL]
+      - AMOUNT
+  - data freshness analysis
+    - upstream dependencies
+      - "ANALYTICS"."STATE_TESTING_RAW"."ORDERS" [FRESH]
+        - no updates since "ANALYTICS"."DBT_KSOENANDAR"."TC3_BASE" last executed
+        - last updated: 17 minutes ago, 2026-12-14 05:04:21 UTC
+    - upstream data is up to date [SUCCESS]
+READY_TO_EXECUTE model.dbt_state_testing.tc3_s4_join - model was executed because either its query didn't match or its upstream data is out of date
+  - table analysis ("ANALYTICS"."DBT_KSOENANDAR"."TC3_S4_JOIN")
+    - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+  - query analysis
+    - the model query has not changed [SUCCESS, NODE_QUERY_UNCHANGED]
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC3_BASE"
+        - query or upstream query changed [UPSTREAM_QUERY_CHANGED]
+      - "ANALYTICS"."DBT_KSOENANDAR"."DIM_REGION"
+        - query or upstream query unchanged [UPSTREAM_QUERY_UNCHANGED]
+    - an upstream model query has changed [FAIL]
+  - data freshness analysis
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC3_BASE" [OUTDATED]
+        - updated 2 minutes after "ANALYTICS"."DBT_KSOENANDAR"."TC3_S4_JOIN" last executed
+        - last updated: a second ago, 2026-12-14 05:21:38 UTC
+      - "ANALYTICS"."DBT_KSOENANDAR"."DIM_REGION" [FRESH]
+        - no updates since "ANALYTICS"."DBT_KSOENANDAR"."TC3_S4_JOIN" last executed
+        - last updated: 2 minutes ago, 2026-12-14 05:19:22 UTC
+    - upstream data is outdated [FAIL]
+READY_TO_EXECUTE model.dbt_state_testing.tc3_s5_where - model was executed because an upstream query or column type change affects the columns it reads
+  - table analysis ("ANALYTICS"."DBT_KSOENANDAR"."TC3_S5_WHERE")
+    - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+  - query analysis
+    - the model query has not changed [SUCCESS, NODE_QUERY_UNCHANGED]
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC3_BASE"
+        - query or upstream query changed [UPSTREAM_QUERY_CHANGED]
+        - the columns the model reads from this dependency changed [FAIL]
+    - an upstream model query changed in the columns the model reads [FAIL]
+    - 1 of 2 of the model's output columns changed [FAIL]
+      - AMOUNT
+  - data freshness analysis
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC3_BASE" [OUTDATED]
+        - updated 2 minutes after "ANALYTICS"."DBT_KSOENANDAR"."TC3_S5_WHERE" last executed
+        - last updated: a second ago, 2026-12-14 05:21:38 UTC
+    - upstream tables were rebuilt, but the data they were built from is unchanged [SUCCESS]
+READY_TO_EXECUTE model.dbt_state_testing.tc3_s6_window - model was executed because an upstream query or column type change affects the columns it reads
+  - table analysis ("ANALYTICS"."DBT_KSOENANDAR"."TC3_S6_WINDOW")
+    - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+  - query analysis
+    - the model query has not changed [SUCCESS, NODE_QUERY_UNCHANGED]
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC3_BASE"
+        - query or upstream query changed [UPSTREAM_QUERY_CHANGED]
+        - the columns the model reads from this dependency changed [FAIL]
+    - an upstream model query changed in the columns the model reads [FAIL]
+    - 2 of 3 of the model's output columns changed [FAIL]
+      - AMOUNT
+      - RN
+  - data freshness analysis
+    - upstream dependencies
+      - "ANALYTICS"."DBT_KSOENANDAR"."TC3_BASE" [OUTDATED]
+        - updated 2 minutes after "ANALYTICS"."DBT_KSOENANDAR"."TC3_S6_WINDOW" last executed
+        - last updated: a second ago, 2026-12-14 05:21:38 UTC
+    - upstream tables were rebuilt, but the data they were built from is unchanged [SUCCESS]
+
+==================== Execution Summary =====================
+Finished 'state' successfully [1.5s]

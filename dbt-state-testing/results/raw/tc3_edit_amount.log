@@ -1,0 +1,6 @@
+ Succeeded model dbt_ksoenandar.tc3_base (table) [1 of 4 in 4.35s, 3 rows]
+ Succeeded model dbt_ksoenandar.tc3_s5_where (table) [2 of 4 in 2.56s, 2 rows]
+ Succeeded model dbt_ksoenandar.tc3_s6_window (table) [4 of 4 in 2.56s, 3 rows]
+ Succeeded model dbt_ksoenandar.tc3_s4_join (table) [3 of 4 in 2.56s, 3 rows]
+==================== Execution Summary =====================
+Summary: 4 total | 4 success
