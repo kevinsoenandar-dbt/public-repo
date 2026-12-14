@@ -1,0 +1,73 @@
+==================== 2026-12-14T04:35:16.942831Z | 01a272d5-6343-7d60-be2e-6b6e06e6cfd9 ====================
+04:35:16.945550 [info ]: dbt 2.0.19
+04:35:16.947645 [info ]: Started loading project
+04:35:16.957833 [info ]: Loading ~/.dbt/profiles.yml
+04:35:16.959829 [info ]: Finished loading project [  0.01s]
+04:35:16.960601 [error]: [IoError (dbt1001)]: Profile 'dbt-sao' not found in profiles.yml
+  --> dbt_project.yml:3:10
+04:35:17.755702 [info ]: 
+==================== Execution Summary =====================
+Finished 'debug' with 1 error [812ms]
+==================== 2026-12-14T04:35:31.003098Z | 01a272d5-9a3a-7821-8965-c380d67dc25a ====================
+04:35:31.003188 [info ]: dbt 2.0.19
+04:35:31.003274 [info ]: Started loading project
+04:35:31.003726 [info ]: Loading ~/.dbt/profiles.yml
+04:35:31.011229 [info ]: Finished loading project [  0.01s]
+04:35:31.011897 [info ]: Started debugging
+04:35:31.012138 [info ]: Debugging profile: dev
+04:35:31.012154 [info ]: Debugging dbt version: 2.0.19
+04:35:31.012172 [info ]: Debugging platform: macos aarch64 (unix)
+04:35:31.012432 [info ]: Debugging adapter type: snowflake (remote)
+04:35:31.033142 [info ]: Debugging dependencies:
+  git: OK
+04:35:31.034771 [info ]: Debugging connection:
+  "account": "fka50167",
+  "user": "dbtlabs_ksoenandar",
+  "database": "analytics",
+  "warehouse": "transforming",
+  "schema": "dbt_ksoenandar",
+  "role": "transformer"
+04:35:31.038745 [debug]: Snowflake driver resolved: snowflake 0.21.0.dev+dbt0.21.26
+04:35:38.008089 [debug]: borrow_tlocal_connection() took 6.968249916s
+04:35:38.013549 [debug]: create_debug_span(...).entered() took 628.75µs
+04:35:38.346125 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 332.255125ms
+04:35:38.346176 [debug]: reader.schema() took 792ns
+04:35:38.348438 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 334.854625ms
+04:35:38.350381 [debug]: concat_batches + normalize_result_column_names took 1.896667ms
+04:35:38.350731 [debug]: record_current_span_status_from_attrs took 328.25µs
+04:35:38.351051 [debug]: Query executed on node unknown:
+select 1 as id
+04:35:38.351238 [debug]: drop(query_span_guard) (span exit/export) took 491.333µs
+04:35:38.353036 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 344.897584ms
+04:35:38.353400 [info ]: Debugging connection test: OK (7.3s)
+04:35:38.353894 [info ]: Debugged All checks passed!
+04:35:38.353938 [info ]: Finished debugging [  7.34s]
+04:35:38.497981 [info ]: 
+==================== Execution Summary =====================
+Finished 'debug' successfully for target 'dev' [7.5s]
+==================== 2026-12-14T04:35:38.537702Z | 01a272d5-b7a8-79c3-909e-bddfb1e8927c ====================
+04:35:38.537828 [info ]: dbt 2.0.19
+04:35:38.537955 [info ]: Started loading project
+04:35:38.538610 [info ]: Loading ~/.dbt/profiles.yml
+04:35:38.634133 [debug]:    Started loading packages
+04:35:38.638004 [error]: [UnusedConfigKey (dbt1060)]: Ignored unexpected key `"compare_selected_columns"`. YAML path: `models.dbt_state_testing.+state.compare_selected_columns`.
+  --> dbt_project.yml:13:7
+04:35:38.640490 [debug]:     Loaded [  0.01s] packages
+04:35:38.642519 [info ]: Finished loading project [  0.10s]
+04:35:39.807755 [info ]: suggestion: Run 'dbt deps' to see the latest dbt v2 compatible packages. For compatibility errors, try the autofix script: https://github.com/dbt-labs/dbt-autofix. Upgrading to dbt v2 requires updates to your project -- work with your team and follow our upgrade guide: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2
+04:35:39.807755 [info ]: 
+==================== Execution Summary =====================
+Finished 'run-operation' with 1 error for target 'dev' [1.3s]
+==================== 2026-12-14T04:45:04.720887Z | 01a272de-5b48-7ca0-a405-d0ba8a8aedb4 ====================
+04:45:04.721007 [info ]: dbt 2.0.19
+04:45:04.721164 [info ]: Started loading project
+04:45:04.722557 [info ]: Loading ~/.dbt/profiles.yml
+04:45:04.808987 [debug]:    Started loading packages
+04:45:04.809256 [error]: [UnusedConfigKey (dbt1060)]: Ignored unexpected key `"compare_selected_columns"`. YAML path: `models.dbt_state_testing.+state.compare_selected_columns`.
+  --> dbt_project.yml:13:7
+04:45:04.809687 [debug]:     Loaded [  0.00s] packages
+04:45:04.810081 [info ]: Finished loading project [  0.09s]
+04:45:06.282855 [info ]: suggestion: Run 'dbt deps' to see the latest dbt v2 compatible packages. For compatibility errors, try the autofix script: https://github.com/dbt-labs/dbt-autofix. Upgrading to dbt v2 requires updates to your project -- work with your team and follow our upgrade guide: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2
+04:45:06.282855 [info ]: 
+==================== Execution Summary =====================
+Finished 'build' with 1 error for target 'dev' [1.6s]
