@@ -50,7 +50,8 @@ joined as (
         products.is_food_item,
         products.is_drink_item,
 
-        order_supplies_summary.supply_cost as base_supply_cost
+        order_supplies_summary.supply_cost as base_supply_cost,
+        base_supply_cost / 1.1 as supply_cost_ex_tax
 
     from order_items
 

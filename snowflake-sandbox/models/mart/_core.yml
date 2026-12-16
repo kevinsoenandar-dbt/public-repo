@@ -150,11 +150,11 @@ models:
     versions:
       - v: 1
         deprecation_date: 2025-12-31
-        config:
-          alias: fct_order_items
       - v: 2
         columns:
           - name: base_supply_cost
+            data_type: number(29,2)
+          - name: supply_cost_ex_tax
             data_type: number(29,2)
           - include: all
             exclude: [supply_cost, product_name]
