@@ -15,6 +15,7 @@ models:
       - name: order_item_id
         data_type: varchar
         constraints:
+          - type: primary_key
           - type: not_null
           - type: unique
         entity:
